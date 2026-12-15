@@ -1,0 +1,644 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block content %}
+<main>
+  <!-- Hero Section -->
+  <section class="hero-section" id="home">
+    <div class="hero-backdrop" aria-hidden="true">
+      <div class="hero-grid-mesh"></div>
+      <span class="hero-glow hero-glow-1"></span>
+      <span class="hero-glow hero-glow-2"></span>
+    </div>
+
+    <div class="container position-relative">
+      <div class="row align-items-center hero-row py-5">
+        <div class="col-lg-7 pt-2 pt-lg-3">
+          <div class="availability hero-animate" style="--delay: 0ms;">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Open to work · Seeking Junior Backend Developer Role</span>
+          </div>
+
+          <p class="eyebrow mt-4 mb-2 hero-animate" style="--delay: 70ms;">
+            {{ profile.name|upper }} · {{ profile.location|upper }}
+          </p>
+
+          <h1 class="hero-title hero-animate" style="--delay: 130ms;">
+            <span class="hero-title-plain">{{ profile.title|slice:":14" }}</span><br>
+            <span class="hero-gradient-accent">{{ profile.title|slice:"15:" }}.</span>
+          </h1>
+
+          <p class="hero-copy mt-4 hero-animate" style="--delay: 190ms;">
+            {{ summary.0 }} {{ summary.2 }}
+          </p>
+
+          <div class="d-flex flex-wrap align-items-center gap-3 mt-4 hero-animate" style="--delay: 250ms;">
+            <a href="#contact" class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2">
+              <i class="bi bi-send" aria-hidden="true"></i>
+              <span>Hire / Contact Me</span>
+            </a>
+            <a href="{% url 'resume_download' %}"
+               class="btn btn-outline-primary btn-lg btn-resume d-inline-flex align-items-center gap-2"
+               {% if resume_available %}download="{{ resume_filename }}"{% endif %}>
+              <i class="bi bi-download resume-arrow" aria-hidden="true"></i>
+              <span>Download Resume</span>
+            </a>
+            <a href="#projects" class="btn btn-ghost btn-lg d-inline-flex align-items-center gap-1">
+              <span>View Projects</span>
+              <i class="bi bi-arrow-right-short fs-5" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="hero-social-row d-flex flex-wrap align-items-center gap-2 mt-4 hero-animate" style="--delay: 310ms;">
+            {% if profile.github %}
+              <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer" class="btn btn-social btn-social-github d-inline-flex align-items-center gap-2">
+                <i class="bi bi-github" aria-hidden="true"></i>
+                <span>GitHub</span>
+              </a>
+            {% endif %}
+            {% if profile.linkedin %}
+              <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" class="btn btn-social btn-social-linkedin d-inline-flex align-items-center gap-2">
+                <i class="bi bi-linkedin" aria-hidden="true"></i>
+                <span>LinkedIn</span>
+              </a>
+            {% endif %}
+            <div class="hero-contact-inline d-flex flex-wrap align-items-center gap-3 ms-sm-2">
+              <a href="mailto:{{ profile.email }}" class="hero-inline-link">
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+                <span>{{ profile.email }}</span>
+              </a>
+              <a href="tel:{{ profile.phone_href }}" class="hero-inline-link">
+                <i class="bi bi-telephone" aria-hidden="true"></i>
+                <span>{{ profile.phone }}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5 mt-5 mt-lg-0 hero-animate" style="--delay: 200ms;">
+          <div class="hero-showcase-card">
+            <div class="hero-showcase-top">
+              <div class="hero-profile-frame">
+                <img src="{% static 'portfolio/images/profile.jpg' %}"
+                     alt="{{ profile.name }} — {{ profile.title }}"
+                     width="768"
+                     height="1024"
+                     class="hero-profile-img"
+                     loading="eager"
+                     decoding="sync"
+                     fetchpriority="high">
+              </div>
+              <div class="text-center mt-3">
+                <div class="hero-card-name">{{ profile.name }}</div>
+                <div class="hero-card-role">{{ profile.title }} · Ahmedabad</div>
+              </div>
+            </div>
+
+            <div class="code-card-wrap">
+              <div class="code-card code-card-embedded">
+                <div class="code-card-top">
+                  <span></span><span></span><span></span>
+                  <small><i class="bi bi-filetype-py me-1" aria-hidden="true"></i>developer.py</small>
+                </div>
+                <pre><code><span class="code-purple">class</span> <span class="code-yellow">BackendDeveloper</span>:
+    name = <span class="code-green">"{{ profile.name }}"</span>
+    role = <span class="code-green">"{{ profile.title }}"</span>
+    stack = [<span class="code-green">"Python"</span>, <span class="code-green">"Django"</span>, <span class="code-green">"DRF"</span>, <span class="code-green">"PostgreSQL"</span>]
+
+    <span class="code-purple">def</span> <span class="code-yellow">goal</span>(self):
+        <span class="code-purple">return</span> <span class="code-green">"Scalable &amp; secure APIs"</span></code></pre>
+                <div class="code-card-foot">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Django · DRF · PostgreSQL · MySQL</span>
+                  <span class="code-cursor ms-auto" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section-pad" id="about">
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="eyebrow">01 / PROFESSIONAL SUMMARY</p>
+        <h2>About <span class="text-gradient">me</span></h2>
+        <p class="section-subtitle">Backend-focused developer designing clean REST APIs, authentication flows, and relational database models.</p>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-7 reveal">
+          <div class="surface-card about-summary-card h-100">
+            <p class="lead-copy">{{ summary.0 }} {{ summary.1 }}</p>
+            <p class="body-copy mt-3 mb-4">{{ summary.2 }} {{ summary.3 }}</p>
+            <div class="row g-3 mt-auto">
+              <div class="col-sm-6">
+                <div class="about-stat-card">
+                  <div class="about-stat-icon"><i class="bi bi-briefcase" aria-hidden="true"></i></div>
+                  <div>
+                    <span class="about-stat-label">Current Role</span>
+                    <strong>Intern · BrainyBeem Technologies</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="about-stat-card">
+                  <div class="about-stat-icon"><i class="bi bi-layers" aria-hidden="true"></i></div>
+                  <div>
+                    <span class="about-stat-label">Portfolio Build</span>
+                    <strong>3 Full-Stack Django Apps</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5 reveal">
+          <div class="surface-card info-panel h-100">
+            <div class="info-row">
+              <span><i class="bi bi-person-badge me-2 text-primary" aria-hidden="true"></i>Role</span>
+              <strong>{{ profile.title }}</strong>
+            </div>
+            <div class="info-row">
+              <span><i class="bi bi-building me-2 text-primary" aria-hidden="true"></i>Internship</span>
+              <strong>BrainyBeem Technologies</strong>
+            </div>
+            <div class="info-row">
+              <span><i class="bi bi-code-slash me-2 text-primary" aria-hidden="true"></i>Frameworks</span>
+              <strong>Django · Django REST Framework</strong>
+            </div>
+            <div class="info-row">
+              <span><i class="bi bi-database me-2 text-primary" aria-hidden="true"></i>Databases</span>
+              <strong>PostgreSQL · MySQL · SQLite</strong>
+            </div>
+            <div class="info-row">
+              <span><i class="bi bi-geo-alt me-2 text-primary" aria-hidden="true"></i>Location</span>
+              <strong>{{ profile.location }}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Skills Section -->
+  <section class="section-pad section-soft" id="skills">
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="eyebrow">02 / TECHNICAL STACK</p>
+        <h2>Technical <span class="text-gradient">skills</span></h2>
+        <p class="section-subtitle">Core backend frameworks, relational databases, developer tools, and languages used in production projects.</p>
+      </div>
+
+      <div class="skills-bento-grid">
+        {% for category in skill_categories %}
+          <article class="surface-card skill-bento-card {% if forloop.counter == 1 or forloop.counter == 3 %}skill-bento-wide{% endif %} reveal">
+            <div class="skill-group-header">
+              <div class="d-flex align-items-center gap-3">
+                <span class="skill-group-badge">{{ category.icon }}</span>
+                <h3>{{ category.title }}</h3>
+              </div>
+              <span class="mono-count">{{ category.items|length }} items</span>
+            </div>
+
+            <div class="skill-chip-grid">
+              {% for skill in category.items %}
+                <div class="skill-chip">
+                  <span class="skill-chip-icon">
+                    {% if skill == "Python" %}
+                      <i class="bi bi-filetype-py" aria-hidden="true"></i>
+                    {% elif skill == "Django" %}
+                      <i class="bi bi-layers" aria-hidden="true"></i>
+                    {% elif skill == "Django REST Framework" %}
+                      <i class="bi bi-braces-asterisk" aria-hidden="true"></i>
+                    {% elif skill == "REST APIs" %}
+                      <i class="bi bi-hdd-network" aria-hidden="true"></i>
+                    {% elif skill == "Authentication" %}
+                      <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                    {% elif skill == "Django ORM" %}
+                      <i class="bi bi-diagram-3" aria-hidden="true"></i>
+                    {% elif skill == "PostgreSQL" %}
+                      <i class="bi bi-database-check" aria-hidden="true"></i>
+                    {% elif skill == "MySQL" %}
+                      <i class="bi bi-database" aria-hidden="true"></i>
+                    {% elif skill == "SQLite" %}
+                      <i class="bi bi-hdd-stack" aria-hidden="true"></i>
+                    {% elif skill == "Git" %}
+                      <i class="bi bi-git" aria-hidden="true"></i>
+                    {% elif skill == "GitHub" %}
+                      <i class="bi bi-github" aria-hidden="true"></i>
+                    {% elif skill == "Postman" %}
+                      <i class="bi bi-send" aria-hidden="true"></i>
+                    {% elif skill == "VS Code" %}
+                      <i class="bi bi-code-square" aria-hidden="true"></i>
+                    {% elif skill == "PythonAnywhere" %}
+                      <i class="bi bi-cloud-upload" aria-hidden="true"></i>
+                    {% elif skill == "Docker (Familiar)" %}
+                      <i class="bi bi-box-seam" aria-hidden="true"></i>
+                    {% elif skill == "HTML" %}
+                      <i class="bi bi-filetype-html" aria-hidden="true"></i>
+                    {% elif skill == "CSS" %}
+                      <i class="bi bi-filetype-css" aria-hidden="true"></i>
+                    {% elif skill == "Bootstrap" %}
+                      <i class="bi bi-bootstrap" aria-hidden="true"></i>
+                    {% elif skill == "JavaScript (Basic)" %}
+                      <i class="bi bi-filetype-js" aria-hidden="true"></i>
+                    {% else %}
+                      <i class="bi bi-terminal" aria-hidden="true"></i>
+                    {% endif %}
+                  </span>
+                  <span class="skill-chip-label">{{ skill }}</span>
+                </div>
+              {% endfor %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Professional Experience Section -->
+  <section class="section-pad" id="experience">
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="eyebrow">03 / WORK EXPERIENCE</p>
+        <h2>Professional <span class="text-gradient">Experience</span></h2>
+        <p class="section-subtitle">Hands-on backend engineering internship developing Django web applications and REST APIs.</p>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="timeline-track" aria-hidden="true"></div>
+        {% for item in experiences %}
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="surface-card timeline-card">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <span class="pill-badge"><i class="bi bi-briefcase me-1" aria-hidden="true"></i>{{ item.type }}</span>
+                <span class="timeline-duration"><i class="bi bi-calendar3 me-1 text-primary" aria-hidden="true"></i>{{ item.duration }}</span>
+              </div>
+              <h3>{{ item.position }}</h3>
+              <p class="timeline-org">
+                <i class="bi bi-building me-1 text-primary" aria-hidden="true"></i>
+                <strong>{{ item.organization }}</strong>
+                <span class="timeline-location"> · {{ item.location }}</span>
+              </p>
+              {% if item.highlights %}
+                <ul class="timeline-list mt-3 mb-0">
+                  {% for point in item.highlights %}
+                    <li>{{ point }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              {% if item.description %}
+                <p class="mt-3 mb-0">{{ item.description }}</p>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses & Professional Training Section -->
+  <section class="section-pad section-soft" id="training">
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="eyebrow">04 / PROFESSIONAL DEVELOPMENT</p>
+        <h2>Courses &amp; <span class="text-gradient">Professional Training</span></h2>
+        <p class="section-subtitle">Structured practical training in Python, Django, Django REST Framework, and MySQL database design.</p>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="timeline-track" aria-hidden="true"></div>
+        {% for training in trainings %}
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="surface-card training-card">
+              <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-3">
+                <div>
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <span class="pill-badge"><i class="bi bi-journal-code me-1" aria-hidden="true"></i>Professional Training</span>
+                    <span class="status-badge-completed">
+                      <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                      <span>{{ training.status }}</span>
+                    </span>
+                  </div>
+                  <h3>{{ training.title }}</h3>
+                  <p class="timeline-org mb-0">
+                    <i class="bi bi-mortarboard me-1 text-primary" aria-hidden="true"></i>
+                    <strong>{{ training.institute }}</strong>
+                    <span class="timeline-location"> · {{ training.location }}</span>
+                  </p>
+                </div>
+                <div class="training-duration-pill">
+                  <i class="bi bi-calendar3" aria-hidden="true"></i>
+                  <span>{{ training.duration }}</span>
+                </div>
+              </div>
+
+              <div class="training-topics-wrap mt-4 pt-3">
+                <div class="features-label mb-2">Topics Covered</div>
+                <div class="training-topics">
+                  {% for topic in training.topics %}
+                    <span class="topic-badge">{{ topic }}</span>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects Section -->
+  <section class="section-pad" id="projects">
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="eyebrow">05 / SELECTED WORK</p>
+        <h2>Featured <span class="text-gradient">projects</span></h2>
+        <p class="section-subtitle">Three full-stack Django applications featuring role-based access, Razorpay payments, OTP verification, and map-based booking.</p>
+      </div>
+
+      <div class="row g-4">
+        {% for project in projects %}
+          <div class="{% if forloop.first %}col-12{% else %}col-md-6{% endif %} reveal">
+            <article class="surface-card project-card tilt-card h-100 {% if forloop.first %}project-card-featured{% else %}d-flex flex-column{% endif %}">
+              <div class="project-visual {{ project.visual_class }}">
+                <span class="visual-label">{{ project.visual_tag }}</span>
+                <div class="project-visual-art">
+                  {% if project.name == "DigiCampus" %}
+                    <img src="{% static 'portfolio/images/digicampus.jpg' %}"
+                         alt="{{ project.name }} — {{ project.category }}"
+                         width="1344"
+                         height="756"
+                         class="project-thumb-img"
+                         loading="lazy"
+                         decoding="async">
+                  {% elif project.name == "TiffinTrail" %}
+                    <img src="{% static 'portfolio/images/tiffintrail.jpg' %}"
+                         alt="{{ project.name }} — {{ project.category }}"
+                         width="1344"
+                         height="756"
+                         class="project-thumb-img"
+                         loading="lazy"
+                         decoding="async">
+                  {% else %}
+                    <img src="{% static 'portfolio/images/taxigo.jpg' %}"
+                         alt="{{ project.name }} — {{ project.category }}"
+                         width="1344"
+                         height="756"
+                         class="project-thumb-img"
+                         loading="lazy"
+                         decoding="async">
+                  {% endif %}
+                </div>
+                <div class="project-overlay" aria-hidden="true">
+                  <span class="project-overlay-chip">{{ project.category }}</span>
+                </div>
+              </div>
+
+              <div class="project-body d-flex flex-column flex-grow-1">
+                <div class="project-type">{{ project.category }}</div>
+                <h3>{{ project.name }}</h3>
+                <p class="project-desc">{{ project.description }}</p>
+
+                <div class="project-features mt-2 mb-3">
+                  <div class="features-label">Key Features</div>
+                  <ul class="project-feature-list {% if forloop.first %}project-feature-grid{% endif %}">
+                    {% for feature in project.features %}
+                      <li><i class="bi bi-check2 text-primary" aria-hidden="true"></i><span>{{ feature }}</span></li>
+                    {% endfor %}
+                  </ul>
+                </div>
+
+                <div class="project-card-foot mt-auto pt-3">
+                  <div class="tag-list">
+                    {% for tech in project.technologies %}
+                      <span>{{ tech }}</span>
+                    {% endfor %}
+                  </div>
+                  {% if project.github_url or project.demo_url %}
+                    <div class="project-actions d-flex flex-wrap gap-2 mt-3">
+                      {% if project.github_url %}
+                        <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1">
+                          <i class="bi bi-github" aria-hidden="true"></i>
+                          <span>GitHub</span>
+                        </a>
+                      {% endif %}
+                      {% if project.demo_url %}
+                        <a href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary d-inline-flex align-items-center gap-1">
+                          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                          <span>Live Demo</span>
+                        </a>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            </article>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & Languages Section -->
+  <section class="section-pad section-soft" id="education">
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="eyebrow">06 / ACADEMICS &amp; COMMUNICATION</p>
+        <h2>Education &amp; <span class="text-gradient">languages</span></h2>
+        <p class="section-subtitle">Academic foundation in computer applications and multilingual communication proficiency.</p>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-7 reveal">
+          <article class="surface-card edu-card h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <span class="pill-badge"><i class="bi bi-mortarboard me-1" aria-hidden="true"></i>Undergraduate Degree</span>
+                <span class="timeline-duration"><i class="bi bi-calendar3 me-1 text-primary" aria-hidden="true"></i>{{ education.duration }}</span>
+              </div>
+              <h3>{{ education.degree }}</h3>
+              <p class="edu-college mb-4">
+                <i class="bi bi-building me-1 text-primary" aria-hidden="true"></i>
+                {{ education.college }}
+              </p>
+            </div>
+            <div class="edu-metrics">
+              <div class="edu-metric">
+                <span><i class="bi bi-clock-history me-1 text-primary" aria-hidden="true"></i>Duration</span>
+                <strong>{{ education.duration }}</strong>
+              </div>
+              <div class="edu-metric">
+                <span><i class="bi bi-award me-1 text-primary" aria-hidden="true"></i>CGPA</span>
+                <strong>{{ education.cgpa }}</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-lg-5 reveal">
+          <div class="surface-card lang-card h-100">
+            <span class="pill-badge mb-3"><i class="bi bi-translate me-1" aria-hidden="true"></i>Languages</span>
+            <h3>Communication</h3>
+            <div class="lang-list mt-3">
+              {% for lang in languages %}
+                <div class="lang-row">
+                  <span class="lang-name">
+                    <i class="bi bi-chat-dots me-2 text-primary" aria-hidden="true"></i>{{ lang.name }}
+                  </span>
+                  <span class="lang-level">{{ lang.level }}</span>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section-pad" id="contact">
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="eyebrow">07 / CONNECT</p>
+        <h2>Let's work <span class="text-gradient">together</span></h2>
+        <p class="section-subtitle">Available for Junior Python Backend Developer roles and Django API engineering opportunities.</p>
+      </div>
+
+      <div class="contact-shell reveal">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5">
+            <div class="contact-panel h-100 d-flex flex-column justify-content-between">
+              <div>
+                <p class="eyebrow contact-panel-eyebrow">OPEN FOR OPPORTUNITIES</p>
+                <h3>Looking for a Junior Python Backend Developer?</h3>
+                <p class="contact-copy mt-3">
+                  I'm actively seeking Junior Backend Developer opportunities to build scalable and secure REST APIs with Python and Django. Feel free to reach out directly.
+                </p>
+                <div class="contact-location-chip mt-3">
+                  <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                  <span>{{ profile.location }}</span>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-3 mt-4 pt-2">
+                <a href="mailto:{{ profile.email }}" class="btn btn-light btn-lg fw-semibold contact-btn-primary d-inline-flex align-items-center justify-content-center gap-2">
+                  <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+                  <span>Contact Me</span>
+                </a>
+                <a href="tel:{{ profile.phone_href }}" class="btn btn-outline-light btn-lg fw-semibold d-inline-flex align-items-center justify-content-center gap-2">
+                  <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+                  <span>Call Now</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="row g-3 h-100">
+              <div class="col-sm-6">
+                <a href="mailto:{{ profile.email }}" class="contact-card h-100">
+                  <span class="contact-card-bg" aria-hidden="true">
+                    <img src="{% static 'portfolio/images/contact-email.jpg' %}" alt="" width="1152" height="864" loading="lazy" decoding="async">
+                  </span>
+                  <div class="contact-card-icon">
+                    <i class="bi bi-envelope-at" aria-hidden="true"></i>
+                  </div>
+                  <div class="contact-card-body">
+                    <span class="contact-card-label">Email</span>
+                    <strong class="contact-card-value">{{ profile.email }}</strong>
+                  </div>
+                  <span class="contact-card-arrow"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                </a>
+              </div>
+
+              <div class="col-sm-6">
+                <a href="tel:{{ profile.phone_href }}" class="contact-card h-100">
+                  <span class="contact-card-bg" aria-hidden="true">
+                    <img src="{% static 'portfolio/images/contact-phone.jpg' %}" alt="" width="1152" height="864" loading="lazy" decoding="async">
+                  </span>
+                  <div class="contact-card-icon">
+                    <i class="bi bi-telephone" aria-hidden="true"></i>
+                  </div>
+                  <div class="contact-card-body">
+                    <span class="contact-card-label">Phone</span>
+                    <strong class="contact-card-value">{{ profile.phone }}</strong>
+                  </div>
+                  <span class="contact-card-arrow"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                </a>
+              </div>
+
+              <div class="col-sm-6">
+                {% if profile.github %}
+                  <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer" class="contact-card h-100">
+                    <span class="contact-card-bg" aria-hidden="true">
+                      <img src="{% static 'portfolio/images/contact-github.jpg' %}" alt="" width="1152" height="864" loading="lazy" decoding="async">
+                    </span>
+                    <div class="contact-card-icon">
+                      <i class="bi bi-github" aria-hidden="true"></i>
+                    </div>
+                    <div class="contact-card-body">
+                      <span class="contact-card-label">GitHub</span>
+                      <strong class="contact-card-value">github.com/dharmesh1511</strong>
+                    </div>
+                    <span class="contact-card-arrow"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                  </a>
+                {% else %}
+                  <div class="contact-card h-100">
+                    <span class="contact-card-bg" aria-hidden="true">
+                      <img src="{% static 'portfolio/images/contact-github.jpg' %}" alt="" width="1152" height="864" loading="lazy" decoding="async">
+                    </span>
+                    <div class="contact-card-icon">
+                      <i class="bi bi-github" aria-hidden="true"></i>
+                    </div>
+                    <div class="contact-card-body">
+                      <span class="contact-card-label">GitHub</span>
+                      <strong class="contact-card-value">Available upon request</strong>
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="col-sm-6">
+                {% if profile.linkedin %}
+                  <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" class="contact-card h-100">
+                    <span class="contact-card-bg" aria-hidden="true">
+                      <img src="{% static 'portfolio/images/contact-linkedin.jpg' %}" alt="" width="1152" height="864" loading="lazy" decoding="async">
+                    </span>
+                    <div class="contact-card-icon">
+                      <i class="bi bi-linkedin" aria-hidden="true"></i>
+                    </div>
+                    <div class="contact-card-body">
+                      <span class="contact-card-label">LinkedIn</span>
+                      <strong class="contact-card-value">linkedin.com/in/lakumdharmesh</strong>
+                    </div>
+                    <span class="contact-card-arrow"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                  </a>
+                {% else %}
+                  <div class="contact-card h-100">
+                    <span class="contact-card-bg" aria-hidden="true">
+                      <img src="{% static 'portfolio/images/contact-linkedin.jpg' %}" alt="" width="1152" height="864" loading="lazy" decoding="async">
+                    </span>
+                    <div class="contact-card-icon">
+                      <i class="bi bi-linkedin" aria-hidden="true"></i>
+                    </div>
+                    <div class="contact-card-body">
+                      <span class="contact-card-label">LinkedIn</span>
+                      <strong class="contact-card-value">Available upon request</strong>
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

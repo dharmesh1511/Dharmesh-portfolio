@@ -1,0 +1,117 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Resume | {{ profile.name }}{% endblock %}
+{% block content %}
+<main class="section-pad">
+  <div class="container">
+    <div class="resume-notice mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 no-print">
+      <div>
+        <strong>Resume PDF not uploaded yet.</strong>
+        <div class="small mt-1 resume-muted">
+          Place your actual PDF file at <code>{{ resume_relative_path }}</code> to enable direct PDF file downloads. Meanwhile, you can review or print this resume summary.
+        </div>
+      </div>
+      <div class="d-flex gap-2 flex-shrink-0">
+        <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Print / Save as PDF</button>
+        <a href="{% url 'home' %}" class="btn btn-outline-primary btn-sm">Back to Portfolio</a>
+      </div>
+    </div>
+
+    <div class="resume-sheet rounded-4 p-4 p-md-5">
+      <header class="resume-sheet-header pb-4 mb-4">
+        <h1 class="h2 fw-bold mb-1">{{ profile.name }}</h1>
+        <p class="text-primary fw-semibold mb-2">{{ profile.title }}</p>
+        <div class="d-flex flex-wrap gap-3 small resume-muted">
+          <span>{{ profile.location }}</span>
+          <span>·</span>
+          <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+          <span>·</span>
+          <a href="tel:{{ profile.phone_href }}">{{ profile.phone }}</a>
+        </div>
+      </header>
+
+      <section class="mb-4">
+        <h2 class="h6 text-uppercase fw-bold text-primary mb-2">Professional Summary</h2>
+        <ul class="mb-0 ps-3">
+          {% for line in summary %}
+            <li class="mb-1">{{ line }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="mb-4">
+        <h2 class="h6 text-uppercase fw-bold text-primary mb-2">Professional Experience</h2>
+        {% for item in experiences %}
+          <div class="mb-3">
+            <div class="d-flex flex-wrap justify-content-between">
+              <strong>{{ item.position }} — {{ item.organization }} ({{ item.location }})</strong>
+              <span class="small resume-muted">{{ item.duration }}</span>
+            </div>
+            {% if item.highlights %}
+              <ul class="mt-1 mb-0 ps-3 small">
+                {% for point in item.highlights %}
+                  <li>{{ point }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </section>
+
+      <section class="mb-4">
+        <h2 class="h6 text-uppercase fw-bold text-primary mb-2">Courses &amp; Professional Training</h2>
+        {% for training in trainings %}
+          <div class="mb-2">
+            <div class="d-flex flex-wrap justify-content-between">
+              <strong>{{ training.title }} — {{ training.institute }} ({{ training.location }})</strong>
+              <span class="small resume-muted">{{ training.duration }} · {{ training.status }}</span>
+            </div>
+            <div class="small resume-muted mt-1">Topics Covered: {{ training.topics|join:", " }}</div>
+          </div>
+        {% endfor %}
+      </section>
+
+      <section class="mb-4">
+        <h2 class="h6 text-uppercase fw-bold text-primary mb-2">Projects</h2>
+        {% for project in projects %}
+          <div class="mb-3">
+            <strong>{{ project.name }}</strong> <span class="resume-muted">— {{ project.category }}</span>
+            <div class="small resume-muted mb-1">Technologies: {{ project.technologies|join:", " }}</div>
+            <ul class="mb-0 ps-3 small">
+              {% for feature in project.features %}
+                <li>{{ feature }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </section>
+
+      <section class="mb-4">
+        <h2 class="h6 text-uppercase fw-bold text-primary mb-2">Technical Skills</h2>
+        <div class="row g-2 small">
+          {% for category in skill_categories %}
+            <div class="col-md-6">
+              <strong>{{ category.title }}:</strong> {{ category.items|join:", " }}
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <div class="row g-4">
+        <section class="col-md-7">
+          <h2 class="h6 text-uppercase fw-bold text-primary mb-2">Education</h2>
+          <strong>{{ education.degree }}</strong><br>
+          <span class="small resume-muted">{{ education.college }} · {{ education.duration }} · CGPA: {{ education.cgpa }}</span>
+        </section>
+        <section class="col-md-5">
+          <h2 class="h6 text-uppercase fw-bold text-primary mb-2">Languages</h2>
+          <ul class="list-unstyled mb-0 small">
+            {% for lang in languages %}
+              <li><strong>{{ lang.name }}:</strong> {{ lang.level }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}
