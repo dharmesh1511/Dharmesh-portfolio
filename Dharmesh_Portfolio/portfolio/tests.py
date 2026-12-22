@@ -3,6 +3,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from django.contrib.staticfiles import finders
+from django.templatetags.static import static
 from django.test import TestCase
 from django.urls import reverse
 
@@ -19,17 +20,13 @@ class PortfolioViewsTests(TestCase):
             "Dharmesh Lakum",
             "Python Backend Developer",
             "lakumdharmesh799@gmail.com",
-            "+91 7779009972",
-            "tel:+917779009972",
-            "Call Now",
-            "portfolio/images/profile.jpg",
-            "portfolio/images/digicampus.jpg",
-            "portfolio/images/tiffintrail.jpg",
-            "portfolio/images/taxigo.jpg",
-            "portfolio/images/contact-email.jpg",
-            "portfolio/images/contact-phone.jpg",
-            "portfolio/images/contact-github.jpg",
-            "portfolio/images/contact-linkedin.jpg",
+            static("portfolio/images/profile.jpg"),
+            static("portfolio/images/digicampus.jpg"),
+            static("portfolio/images/tiffintrail.jpg"),
+            static("portfolio/images/taxigo.jpg"),
+            static("portfolio/images/contact-email.jpg"),
+            static("portfolio/images/contact-github.jpg"),
+            static("portfolio/images/contact-linkedin.jpg"),
             "Ahmedabad, Gujarat, India",
             "https://github.com/dharmesh1511",
             "https://www.linkedin.com/in/lakumdharmesh/",
@@ -71,6 +68,8 @@ class PortfolioViewsTests(TestCase):
             "your-username",
             "Payments planned",
             "Update your college",
+            "7779009972",
+            "tel:",
         ]
         for placeholder in forbidden_placeholders:
             self.assertNotIn(placeholder, html)
@@ -108,6 +107,5 @@ class PortfolioViewsTests(TestCase):
         self.assertIsNotNone(finders.find("portfolio/images/tiffintrail.jpg"))
         self.assertIsNotNone(finders.find("portfolio/images/taxigo.jpg"))
         self.assertIsNotNone(finders.find("portfolio/images/contact-email.jpg"))
-        self.assertIsNotNone(finders.find("portfolio/images/contact-phone.jpg"))
         self.assertIsNotNone(finders.find("portfolio/images/contact-github.jpg"))
         self.assertIsNotNone(finders.find("portfolio/images/contact-linkedin.jpg"))

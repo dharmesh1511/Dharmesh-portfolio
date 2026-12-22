@@ -23,8 +23,6 @@ def _get_portfolio_context():
             "name": "Dharmesh Lakum",
             "title": "Python Backend Developer",
             "email": "lakumdharmesh799@gmail.com",
-            "phone": "+91 7779009972",
-            "phone_href": "+917779009972",
             "location": "Ahmedabad, Gujarat, India",
             "linkedin": "https://www.linkedin.com/in/lakumdharmesh/",
             "github": "https://github.com/dharmesh1511",
