@@ -4,10 +4,11 @@ import os
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ.get("SECRET_KEY", "django-insecure-local-development-key")
-DEBUG = os.environ.get("DEBUG", "True") == "True"
+DEBUG = os.environ.get("DEBUG", "False" if os.environ.get("VERCEL") else "True") == "True"
 
 ALLOWED_HOSTS = os.environ.get(
-    "ALLOWED_HOSTS", "localhost,127.0.0.1,dharmeshportfolio.local,192.168.1.88"
+    "ALLOWED_HOSTS",
+    "localhost,127.0.0.1,dharmeshportfolio.local,192.168.1.88,.vercel.app"
 ).split(",")
 
 INSTALLED_APPS = [
